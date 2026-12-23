@@ -55,7 +55,6 @@ export function useWavCamSender(videoRef: React.RefObject<HTMLVideoElement | nul
     const sid = params.get('sid') || '';
     initialParams.current = { token, sid };
     if (token || sid) {
-      // Remove pairing token from URL bar / browser history immediately
       window.history.replaceState({}, document.title, window.location.pathname);
     }
   }
@@ -104,7 +103,7 @@ export function useWavCamSender(videoRef: React.RefObject<HTMLVideoElement | nul
         });
       }
     } catch {
-      // Wake lock can fail on low-power mode or older Safari; non-fatal.
+      return;
     }
   }, []);
 
@@ -115,7 +114,7 @@ export function useWavCamSender(videoRef: React.RefObject<HTMLVideoElement | nul
         wakeLockRef.current = null;
       }
     } catch {
-      // ignore
+      return;
     }
   }, []);
 
@@ -156,7 +155,7 @@ export function useWavCamSender(videoRef: React.RefObject<HTMLVideoElement | nul
       params.encodings[0].maxFramerate = fps;
       await sender.setParameters(params);
     } catch {
-      // Some Safari builds restrict maxFramerate/maxBitrate mutations; safe to ignore.
+      return;
     }
   }, []);
 
@@ -268,7 +267,6 @@ export function useWavCamSender(videoRef: React.RefObject<HTMLVideoElement | nul
       pcRef.current.close();
     }
 
-    // 100% local LAN P2P: no external STUN/TURN servers required.
     const pc = new RTCPeerConnection({
       iceServers: [],
       bundlePolicy: 'max-bundle',
@@ -399,7 +397,7 @@ export function useWavCamSender(videoRef: React.RefObject<HTMLVideoElement | nul
           }
         }
       } catch {
-        // Ignore malformed messages
+        return;
       }
     };
 
@@ -469,7 +467,6 @@ export function useWavCamSender(videoRef: React.RefObject<HTMLVideoElement | nul
     void updateCameraSettings({ facingMode: nextFacing });
   }, [updateCameraSettings]);
 
-  // Handle iOS/Android backgrounding and foreground resume gracefully
   useEffect(() => {
     const onVisibilityChange = () => {
       if (document.visibilityState === 'visible' && state.hasStarted && !manualDisconnectRef.current) {

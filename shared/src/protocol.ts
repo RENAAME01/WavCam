@@ -68,7 +68,6 @@ export interface StreamStats {
   quality: 'excellent' | 'good' | 'fair' | 'poor';
 }
 
-// WebSocket / IPC signaling messages between Phone <-> Desktop
 export type SignalMessage =
   | {
       type: 'phone-hello';

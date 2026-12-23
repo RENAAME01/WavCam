@@ -4,7 +4,6 @@
     android:layout_height="match_parent"
     android:background="#09090B">
 
-    <!-- Home / Pairing Screen -->
     <LinearLayout
         android:id="@+id/homeContainer"
         android:layout_width="match_parent"
@@ -91,7 +90,6 @@
             android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- Live Streaming Screen -->
     <FrameLayout
         android:id="@+id/streamContainer"
         android:layout_width="match_parent"

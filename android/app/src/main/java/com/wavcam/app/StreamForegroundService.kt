@@ -11,9 +11,6 @@ import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 
-/**
- * Keeps WavCam's local WebRTC stream alive when the user switches apps or dims the screen.
- */
 class StreamForegroundService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null

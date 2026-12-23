@@ -1,22 +1,29 @@
-# WavCam — 100% Offline Wireless Webcam & Microphone
+# WavCam
 
-WavCam turns any Android or iPhone into a wireless webcam (and microphone in Phase 2+) for your Windows PC over local Wi-Fi or Hotspot—with **no phone app installation, no login, and no cloud servers**.
+Use an Android or iPhone as a wireless webcam for a Windows PC over your local network. Everything runs locally—no accounts, no cloud relays, and no required phone app.
 
-## Architecture
-- `desktop/`: Electron + React + TypeScript + Vite desktop dashboard, local Root CA certificate manager, expiring QR pairing session manager, and unified HTTPS + WSS signaling server.
-- `mobile/`: Lightweight React + TypeScript + Vite mobile web app served directly by the desktop app over local HTTPS (compatible with Android Chrome and iOS Safari).
-- `shared/`: Shared TypeScript signaling protocol and stream configuration types.
-- `native/`: Reserved for Phase 3 Windows virtual webcam and virtual microphone bridges.
+## Structure
+- `desktop/` — Electron + React + Vite app. Runs the local HTTPS/WSS server, generates a per-PC local Root CA, and renders the live preview.
+- `mobile/` — React + Vite web client served directly by the desktop app for Android Chrome and iOS Safari.
+- `android/` — Optional Kotlin Android companion app with an offline QR scanner and foreground service to keep streams alive in the background.
+- `shared/` — TypeScript types for signaling and stream settings.
+- `native/` — Notes and future home for Phase 3 Windows virtual webcam/mic bridges.
 
-## Quick Start
+## Run Locally
 ```bash
 npm run install:all
 npm start
 ```
 
-## Connection Modes
-1. **Same Wi-Fi Mode**: Connect your PC and phone to the same Wi-Fi router (internet not required) and scan the QR code on the Dashboard.
-2. **Hotspot Mode (Offline P2P)**: Enable Windows Mobile Hotspot (or Phone Personal Hotspot), select the matching adapter in the Dashboard, and scan the QR code.
+## Connecting a Phone
+- **Same Wi-Fi**: Put your PC and phone on the same router (internet not required), pick the matching adapter in the Dashboard, and scan the Pairing QR.
+- **Hotspot**: Turn on Windows Mobile Hotspot (usually `192.168.137.1`) or your phone's hotspot, select that adapter in the Dashboard, and scan the QR.
 
-## Removing Browser HTTPS Warnings Permanently
-Open the **How to Use** tab in WavCam and scan the **Local Root CA** QR code once on your Android or iPhone to install and trust your PC's locally generated Root CA certificate.
+## Local HTTPS Certificate
+Mobile browsers block `getUserMedia()` on plain HTTP. WavCam generates a local Root CA on your PC and signs a short-lived leaf cert for your LAN IPs.
+- To skip browser warnings permanently, open **How to Use** in the desktop app and scan the Local Root CA QR once on your phone.
+- Or skip CA setup and tap **Advanced → Proceed** (Chrome) / **Visit this website** (Safari).
+- The optional Android APK trusts only the LAN IP scanned from the QR code, so it skips the warning automatically.
+
+## Android APK
+Push to GitHub and run the **Build WavCam Android APK** workflow under Actions to download `app-debug.apk`.

@@ -120,7 +120,6 @@ export function useWavCamReceiver(videoRef: React.RefObject<HTMLVideoElement | n
     [closePeerConnection, videoRef]
   );
 
-  // Subscribe to Electron IPC signaling events
   useEffect(() => {
     const offConnected = window.wavcam.onPhoneConnected(() => {
       setConnectionState('pairing');
@@ -177,7 +176,6 @@ export function useWavCamReceiver(videoRef: React.RefObject<HTMLVideoElement | n
     };
   }, [closePeerConnection, handleOffer]);
 
-  // Poll real WebRTC inbound-rtp stats every second while connected
   useEffect(() => {
     if (connectionState !== 'connected') return;
 
@@ -226,7 +224,7 @@ export function useWavCamReceiver(videoRef: React.RefObject<HTMLVideoElement | n
 
         setStats({ width, height, fps, bitrateKbps, rttMs, packetLossPct, quality });
       } catch {
-        // ignore transient stats errors
+        return;
       }
     }, 1000);
 
