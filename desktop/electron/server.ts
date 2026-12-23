@@ -149,7 +149,7 @@ export class WavCamLocalServer {
           const msg = JSON.parse(data.toString()) as SignalMessage;
           this.events.onSignalFromPhone(msg);
         } catch {
-          // Ignore invalid JSON payloads
+          return;
         }
       });
 
@@ -174,7 +174,6 @@ export class WavCamLocalServer {
       return;
     }
 
-    // Minimal 1-page offline certificate installer helper for iOS & Android
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(`<!doctype html>
 <html lang="en">
@@ -241,7 +240,6 @@ export class WavCamLocalServer {
       return;
     }
 
-    // Serve compiled mobile web app static files safely
     let relPath = reqUrl.pathname === '/' ? 'index.html' : reqUrl.pathname.replace(/^\/+/, '');
     relPath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
     let fullPath = path.join(this.mobileDistDir, relPath);
@@ -281,7 +279,7 @@ export class WavCamLocalServer {
         }
         this.activePhoneSocket.close(1000, 'Desktop disconnect');
       } catch {
-        // ignore
+        // socket may already be closed
       }
       this.activePhoneSocket = null;
     }

@@ -16,7 +16,6 @@ const VIRTUAL_PATTERNS = [
 
 function scoreInterface(name: string, address: string): number {
   if (VIRTUAL_PATTERNS.some((re) => re.test(name))) return -50;
-  // Windows Mobile Hotspot default gateway IP
   if (address === '192.168.137.1' || /local area connection\*/i.test(name)) return 80;
   if (/wi-fi|wifi|wlan|wireless/i.test(name)) return 100;
   if (/ethernet/i.test(name)) return 70;
@@ -34,7 +33,6 @@ export function getLocalNetworkInterfaces(): NetworkInterfaceOption[] {
     if (!entries) continue;
     for (const info of entries) {
       if (info.family !== 'IPv4' || info.internal) continue;
-      // Ignore APIPA link-local addresses
       if (info.address.startsWith('169.254.')) continue;
 
       const isHotspotLikely =

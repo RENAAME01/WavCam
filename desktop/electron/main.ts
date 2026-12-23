@@ -7,7 +7,6 @@ let mainWindow: BrowserWindow | null = null;
 let localServer: WavCamLocalServer | null = null;
 
 function resolveMobileDistDir(): string {
-  // desktop/dist-electron/desktop/electron -> ../../../../mobile/dist
   return path.resolve(__dirname, '../../../../mobile/dist');
 }
 
