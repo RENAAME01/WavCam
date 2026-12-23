@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WavCam v1.5.0 — Phone to PC Wireless Camera</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --card: #11131a;
+      --border: #232735;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #1b1014 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px; padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    .badge {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: #fca5a5; border: 1px solid rgba(239,68,68,.35);
+      font-weight: 600;
+    }
+    .hero { text-align: center; padding: 52px 10px 36px; }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 900; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); max-width: 620px; margin: 14px auto 28px; font-size: 1.05rem; }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; text-decoration: none;
+      font-weight: 700; font-size: 0.96rem; transition: .18s ease;
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-secondary { background: var(--card); color: var(--text); }
+    .btn-secondary:hover { border-color: #3f465e; }
+    .tabs {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+      margin: 26px 0 22px;
+    }
+    .tab-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; cursor: pointer;
+      transition: .15s ease; font-size: 0.94rem;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft); color: #fff; border-color: var(--accent);
+    }
+    .panel {
+      display: none; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+    .panel.active { display: block; }
+    .panel h2 { font-size: 1.35rem; margin-bottom: 14px; }
+    .steps { display: grid; gap: 14px; margin-top: 12px; }
+    .step {
+      background: #0c0e14; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .step strong { color: #fca5a5; display: block; margin-bottom: 4px; }
+    code {
+      background: #1a1e2a; color: #f9fafb; padding: 2px 7px; border-radius: 6px;
+      font-size: 0.88em;
+    }
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.88rem;
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    footer a { color: #fca5a5; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand"><span class="dot"></span> WavCam</div>
+      <span class="badge">v1.5.0 • Release Live</span>
+    </header>
+
+    <section class="hero">
+      <h1>Turn Your Phone Into a Pro PC Camera</h1>
+      <p>Stream high-quality wireless video from your Android phone straight to your desktop receiver over local Wi-Fi with zero clutter.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/RENAAME01/WavCam/releases/tag/v1.5.0" target="_blank" rel="noopener">Download APK (v1.5.0)</a>
+        <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam" target="_blank" rel="noopener">View GitHub Repo</a>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="setup" role="tab">Setup &amp; Installation</button>
+      <button class="tab-btn" data-tab="howto" role="tab">How to Use</button>
+      <button class="tab-btn" data-tab="apk" role="tab">Download APK</button>
+    </nav>
+
+    <section id="setup" class="panel active">
+      <h2>Setup &amp; Installation</h2>
+      <div class="steps">
+        <div class="step">
+          <strong>1. Install Android App</strong>
+          Download the latest APK from the <b>Download APK</b> tab or GitHub Releases, allow “Install from unknown sources” if prompted, and install WavCam on your phone.
+        </div>
+        <div class="step">
+          <strong>2. Install / Run Desktop Receiver</strong>
+          Clone or download the repo from GitHub and run the desktop receiver inside <code>desktop/</code> using <code>npm install</code> followed by <code>npm run dev</code> (or build with <code>npm run build</code>).
+        </div>
+        <div class="step">
+          <strong>3. Same Wi-Fi Network</strong>
+          Make sure both your Android phone and your PC are connected to the same local Wi-Fi network for low-latency streaming.
+        </div>
+      </div>
+    </section>
+
+    <section id="howto" class="panel">
+      <h2>How to Use</h2>
+      <div class="steps">
+        <div class="step">
+          <strong>1. Open Desktop Receiver</strong>
+          Launch WavCam on your PC to display the local pairing details / address.
+        </div>
+        <div class="step">
+          <strong>2. Pair Your Phone</strong>
+          Open WavCam on Android, grant camera permission, and enter the pairing address shown on your PC receiver.
+        </div>
+        <div class="step">
+          <strong>3. Start Streaming</strong>
+          Tap Start to begin live wireless camera streaming. Keep the foreground service active while using it in OBS, Discord, or browser calls.
+        </div>
+      </div>
+    </section>
+
+    <section id="apk" class="panel">
+      <h2>Download APK (v1.5.0)</h2>
+      <p style="color: var(--muted); margin-bottom: 18px;">
+        Get the latest official release build directly from GitHub Releases. Any future APK artifacts built by GitHub Actions will also appear on the releases page.
+      </p>
+      <div class="actions" style="justify-content: flex-start;">
+        <a class="btn btn-primary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Open Latest Release</a>
+        <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam/actions" target="_blank" rel="noopener">View APK Build Actions</a>
+      </div>
+    </section>
+
+    <footer>
+      Built by <a href="https://karannegi.com" target="_blank" rel="noopener">Karan Singh Negi</a> •
+      <a href="https://github.com/RENAAME01/WavCam" target="_blank" rel="noopener">RENAAME01/WavCam</a>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
