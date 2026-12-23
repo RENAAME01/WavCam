@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.WavCam" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#09090B</item>
+        <item name="android:navigationBarColor">#09090B</item>
+        <item name="android:windowBackground">#09090B</item>
+        <item name="colorPrimary">#3B82F6</item>
+    </style>
+</resources>

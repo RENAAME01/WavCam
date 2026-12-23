@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "dist-electron",
+    "rootDir": "..",
+    "baseUrl": ".",
+    "paths": {
+      "@wavcam/shared": ["../shared/src/protocol.ts"]
+    },
+    "sourceMap": true
+  },
+  "include": ["electron/**/*.ts", "../shared/src/protocol.ts"]
+}

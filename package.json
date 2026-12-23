@@ -1,0 +1,15 @@
+{
+  "name": "wavcam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WavCam - 100% local, open-source wireless webcam & microphone for Windows",
+  "scripts": {
+    "install:all": "npm --prefix mobile install && npm --prefix desktop install",
+    "build:mobile": "npm --prefix mobile run build",
+    "build:desktop": "npm --prefix desktop run build",
+    "build": "npm run build:mobile && npm run build:desktop",
+    "dev": "npm run build:mobile && npm --prefix desktop run dev",
+    "start": "npm run build && npm --prefix desktop run start"
+  },
+  "license": "MIT"
+}
