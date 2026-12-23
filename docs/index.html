@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08090c" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
   <title>WavCam v1.5.0 — Phone to PC Wireless Camera</title>
   <style>
     :root {
@@ -28,8 +31,8 @@
       flex-wrap: wrap; gap: 14px; padding-bottom: 24px;
       border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; }
+    .brand-icon { width: 32px; height: 32px; display: block; flex-shrink: 0; }
     .badge {
       font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
       background: var(--accent-soft); color: #fca5a5; border: 1px solid rgba(239,68,68,.35);
@@ -73,6 +76,10 @@
       padding: 16px 18px;
     }
     .step strong { color: #fca5a5; display: block; margin-bottom: 4px; }
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 14px; }
+    .dl-card { background: #0c0e14; border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .dl-card h3 { font-size: 1.05rem; color: var(--text); }
+    .dl-card p { font-size: 0.9rem; color: var(--muted); flex: 1; }
     code {
       background: #1a1e2a; color: #f9fafb; padding: 2px 7px; border-radius: 6px;
       font-size: 0.88em;
@@ -87,39 +94,70 @@
 <body>
   <div class="container">
     <header>
-      <div class="brand"><span class="dot"></span> WavCam</div>
+      <div class="brand">
+        <img class="brand-icon" src="./favicon.svg" alt="WavCam icon" />
+        <span>WavCam</span>
+      </div>
       <span class="badge">v1.5.0 • Release Live</span>
     </header>
 
     <section class="hero">
-      <h1>Turn Your Phone Into a Pro PC Camera</h1>
-      <p>Stream high-quality wireless video from your Android phone straight to your desktop receiver over local Wi-Fi with zero clutter.</p>
+      <h1>Turn Your Phone Into a Wireless PC Camera</h1>
+      <p>Stream video from Android or iPhone straight to your Windows PC over local Wi-Fi or Hotspot. No accounts, no cloud servers.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/RENAAME01/WavCam/releases/tag/v1.5.0" target="_blank" rel="noopener">Download APK (v1.5.0)</a>
-        <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam" target="_blank" rel="noopener">View GitHub Repo</a>
+        <a class="btn btn-primary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download Windows Setup (.exe)</a>
+        <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download Android APK</a>
+        <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
     </section>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="setup" role="tab">Setup &amp; Installation</button>
+      <button class="tab-btn active" data-tab="apk" role="tab">Downloads (.exe &amp; .apk)</button>
+      <button class="tab-btn" data-tab="setup" role="tab">Setup &amp; Installation</button>
       <button class="tab-btn" data-tab="howto" role="tab">How to Use</button>
-      <button class="tab-btn" data-tab="apk" role="tab">Download APK</button>
     </nav>
 
-    <section id="setup" class="panel active">
+    <section id="apk" class="panel active">
+      <h2>Download WavCam</h2>
+      <p style="color: var(--muted); font-size: 0.94rem;">
+        Install WavCam on Windows with the one-click setup, or use the portable EXE. On your phone, scan the QR code in Chrome/Safari with no install, or grab the optional Android APK for background streaming.
+      </p>
+      <div class="dl-grid">
+        <div class="dl-card">
+          <h3>Windows Setup (.exe)</h3>
+          <p>64-bit installer with Start Menu and Desktop shortcuts. No Node.js required.</p>
+          <a class="btn btn-primary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download WavCam-Setup.exe</a>
+        </div>
+        <div class="dl-card">
+          <h3>Windows Portable (.exe)</h3>
+          <p>Single-file executable that runs directly without installation.</p>
+          <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download WavCam-Portable.exe</a>
+        </div>
+        <div class="dl-card">
+          <h3>Android Companion (.apk)</h3>
+          <p>Optional Android app with built-in QR scanner and foreground service for background streaming.</p>
+          <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download Android APK</a>
+        </div>
+      </div>
+      <div class="actions" style="justify-content: flex-start; margin-top: 16px;">
+        <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam/actions" target="_blank" rel="noopener">View Windows &amp; Android Build Actions</a>
+      </div>
+    </section>
+
+    <section id="setup" class="panel">
       <h2>Setup &amp; Installation</h2>
       <div class="steps">
         <div class="step">
-          <strong>1. Install Android App</strong>
-          Download the latest APK from the <b>Download APK</b> tab or GitHub Releases, allow “Install from unknown sources” if prompted, and install WavCam on your phone.
+          <strong>1. Install WavCam on Windows</strong>
+          Download and run <code>WavCam-Setup.exe</code> (or run <code>WavCam-Portable.exe</code> directly). Allow Windows Defender Firewall on <b>Private networks</b> when prompted.
         </div>
         <div class="step">
-          <strong>2. Install / Run Desktop Receiver</strong>
-          Clone or download the repo from GitHub and run the desktop receiver inside <code>desktop/</code> using <code>npm install</code> followed by <code>npm run dev</code> (or build with <code>npm run build</code>).
+          <strong>2. Connect Same Wi-Fi or Hotspot</strong>
+          Connect both your PC and phone to the same Wi-Fi router (internet not required), or enable Windows Mobile Hotspot / Phone Hotspot for a direct offline link.
         </div>
         <div class="step">
-          <strong>3. Same Wi-Fi Network</strong>
-          Make sure both your Android phone and your PC are connected to the same local Wi-Fi network for low-latency streaming.
+          <strong>3. Phone Side (Browser or Optional APK)</strong>
+          Scan the Pairing QR with your phone camera to open WavCam in Chrome or Safari, or install the optional Android APK for background streaming.
         </div>
       </div>
     </section>
@@ -128,28 +166,17 @@
       <h2>How to Use</h2>
       <div class="steps">
         <div class="step">
-          <strong>1. Open Desktop Receiver</strong>
-          Launch WavCam on your PC to display the local pairing details / address.
+          <strong>1. Open WavCam on PC</strong>
+          Launch WavCam to generate a temporary Pairing QR code and select your Wi-Fi or Hotspot adapter.
         </div>
         <div class="step">
-          <strong>2. Pair Your Phone</strong>
-          Open WavCam on Android, grant camera permission, and enter the pairing address shown on your PC receiver.
+          <strong>2. Scan &amp; Pair</strong>
+          Scan the QR code from your phone camera (or inside the Android app) and tap <b>Enable Camera &amp; Connect</b>.
         </div>
         <div class="step">
-          <strong>3. Start Streaming</strong>
-          Tap Start to begin live wireless camera streaming. Keep the foreground service active while using it in OBS, Discord, or browser calls.
+          <strong>3. Optional: Remove Browser HTTPS Warning Once</strong>
+          Open the <b>How to Use</b> tab in the Windows app and scan the Local Root CA QR once on your phone to trust your PC permanently.
         </div>
-      </div>
-    </section>
-
-    <section id="apk" class="panel">
-      <h2>Download APK (v1.5.0)</h2>
-      <p style="color: var(--muted); margin-bottom: 18px;">
-        Get the latest official release build directly from GitHub Releases. Any future APK artifacts built by GitHub Actions will also appear on the releases page.
-      </p>
-      <div class="actions" style="justify-content: flex-start;">
-        <a class="btn btn-primary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Open Latest Release</a>
-        <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam/actions" target="_blank" rel="noopener">View APK Build Actions</a>
       </div>
     </section>
 
