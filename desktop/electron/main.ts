@@ -7,6 +7,9 @@ let mainWindow: BrowserWindow | null = null;
 let localServer: WavCamLocalServer | null = null;
 
 function resolveMobileDistDir(): string {
+  if (app.isPackaged) {
+    return path.join(process.resourcesPath, 'mobile-dist');
+  }
   return path.resolve(__dirname, '../../../../mobile/dist');
 }
 
