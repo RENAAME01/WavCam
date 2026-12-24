@@ -10,6 +10,9 @@ on:
       - 'shared/**'
       - '.github/workflows/build-windows.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -29,10 +32,20 @@ jobs:
       - name: Build Windows Setup & Portable EXE
         run: npm run dist:win
 
-      - name: Upload Windows Installers
+      - name: Upload Windows Installers Artifact
         uses: actions/upload-artifact@v4
         with:
           name: WavCam-Windows-EXE
           path: |
             release/WavCam-Setup.exe
             release/WavCam-Portable.exe
+
+      - name: Publish Windows Installers to Latest Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.5.0
+          name: WavCam v1.5.0
+          files: |
+            release/WavCam-Setup.exe
+            release/WavCam-Portable.exe
+          make_latest: true
