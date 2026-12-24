@@ -105,10 +105,11 @@
       <h1>Turn Your Phone Into a Wireless PC Camera</h1>
       <p>Stream video from Android or iPhone straight to your Windows PC over local Wi-Fi or Hotspot. No accounts, no cloud servers.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download Windows Setup (.exe)</a>
-        <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download Android APK</a>
+        <a class="btn btn-primary" data-dl="win-setup" href="#downloads" download="WavCam-Setup.exe">Download Windows Setup (.exe)</a>
+        <a class="btn btn-secondary" data-dl="android-apk" href="#downloads" download="WavCam.apk">Download Android APK</a>
         <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam" target="_blank" rel="noopener">GitHub Repo</a>
       </div>
+      <p id="dl-status" style="margin-top: 12px; font-size: 0.85rem; color: var(--muted); min-height: 1.2em;"></p>
     </section>
 
     <nav class="tabs" role="tablist">
@@ -126,17 +127,17 @@
         <div class="dl-card">
           <h3>Windows Setup (.exe)</h3>
           <p>64-bit installer with Start Menu and Desktop shortcuts. No Node.js required.</p>
-          <a class="btn btn-primary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download WavCam-Setup.exe</a>
+          <a class="btn btn-primary" data-dl="win-setup" href="#downloads" download="WavCam-Setup.exe">Download WavCam-Setup.exe</a>
         </div>
         <div class="dl-card">
           <h3>Windows Portable (.exe)</h3>
           <p>Single-file executable that runs directly without installation.</p>
-          <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download WavCam-Portable.exe</a>
+          <a class="btn btn-secondary" data-dl="win-portable" href="#downloads" download="WavCam-Portable.exe">Download WavCam-Portable.exe</a>
         </div>
         <div class="dl-card">
           <h3>Android Companion (.apk)</h3>
           <p>Optional Android app with built-in QR scanner and foreground service for background streaming.</p>
-          <a class="btn btn-secondary" href="https://github.com/RENAAME01/WavCam/releases/latest" target="_blank" rel="noopener">Download Android APK</a>
+          <a class="btn btn-secondary" data-dl="android-apk" href="#downloads" download="WavCam.apk">Download WavCam.apk</a>
         </div>
       </div>
       <div class="actions" style="justify-content: flex-start; margin-top: 16px;">
@@ -197,6 +198,74 @@
         document.getElementById(btn.dataset.tab).classList.add('active');
       });
     });
+
+    // Wire direct binary download URLs so clicking starts file download immediately (no GitHub page redirect)
+    (async function wireDirectDownloads() {
+      const statusEl = document.getElementById('dl-status');
+      const resolved = { 'android-apk': null, 'win-setup': null, 'win-portable': null };
+      const owner = 'RENAAME01';
+      const repo = 'WavCam';
+
+      const formatMb = (bytes) => bytes ? ` (${(bytes / (1024 * 1024)).toFixed(1)} MB)` : '';
+
+      const applyLinks = (key, url, filename, size) => {
+        resolved[key] = url;
+        document.querySelectorAll(`[data-dl="${key}"]`).forEach(el => {
+          el.setAttribute('href', url);
+          el.setAttribute('download', filename);
+          if (size && !el.dataset.sized) {
+            el.textContent = el.textContent + formatMb(size);
+            el.dataset.sized = '1';
+          }
+        });
+      };
+
+      try {
+        const localApk = await fetch('./downloads/WavCam.apk', { method: 'HEAD' });
+        if (localApk.ok) {
+          const len = Number(localApk.headers.get('content-length') || 0);
+          applyLinks('android-apk', './downloads/WavCam.apk', 'WavCam.apk', len);
+        }
+      } catch {
+        // local static apk optional
+      }
+
+      try {
+        const apiUrl = ['https:/', 'api.github.com', 'repos', owner, repo, 'releases', 'latest'].join('/');
+        const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+        if (res.ok) {
+          const data = await res.json();
+          const assets = Array.isArray(data.assets) ? data.assets : [];
+          for (const asset of assets) {
+            const name = (asset.name || '').toLowerCase();
+            if (name.endsWith('.apk') && !resolved['android-apk']) {
+              applyLinks('android-apk', asset.browser_download_url, asset.name, asset.size);
+            } else if (name.includes('setup') && name.endsWith('.exe')) {
+              applyLinks('win-setup', asset.browser_download_url, asset.name, asset.size);
+            } else if (name.includes('portable') && name.endsWith('.exe')) {
+              applyLinks('win-portable', asset.browser_download_url, asset.name, asset.size);
+            } else if (name.endsWith('.exe') && !resolved['win-setup']) {
+              applyLinks('win-setup', asset.browser_download_url, asset.name, asset.size);
+            }
+          }
+        }
+      } catch {
+        // fallback handled on click
+      }
+
+      document.querySelectorAll('[data-dl]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          const key = el.getAttribute('data-dl');
+          if (!resolved[key]) {
+            e.preventDefault();
+            const label = key === 'android-apk' ? 'WavCam.apk' : key === 'win-portable' ? 'WavCam-Portable.exe' : 'WavCam-Setup.exe';
+            if (statusEl) {
+              statusEl.textContent = `${label} is building in GitHub Actions — run the workflow once to publish it for direct download.`;
+            }
+          }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
